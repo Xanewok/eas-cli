@@ -50,6 +50,7 @@ import { createStartServeSimRemoteSessionBuildFunction } from './functions/start
 import { createUploadArtifactBuildFunction } from './functions/uploadArtifact';
 import { createUploadToAscBuildFunction } from './functions/uploadToAsc';
 import { createSetUpNpmrcBuildFunction } from './functions/useNpmToken';
+import { createWaitForPostHogMetricFunction } from './functions/waitForPostHogMetric';
 import { CustomBuildContext } from '../customBuildContext';
 
 export function getEasFunctions(ctx: CustomBuildContext): BuildFunction[] {
@@ -95,6 +96,7 @@ export function getEasFunctions(ctx: CustomBuildContext): BuildFunction[] {
     createSendSlackMessageFunction(),
     createCapturePostHogEventFunction(),
     createRolloutPostHogFlagFunction(),
+    createWaitForPostHogMetricFunction(),
 
     calculateEASUpdateRuntimeVersionFunction(),
 
