@@ -1,6 +1,7 @@
 import { BuildFunction } from '@expo/steps';
 
 import { calculateEASUpdateRuntimeVersionFunction } from './functions/calculateEASUpdateRuntimeVersion';
+import { createCapturePostHogEventFunction } from './functions/capturePostHogEvent';
 import { createCheckoutBuildFunction } from './functions/checkout';
 import { configureAndroidVersionFunction } from './functions/configureAndroidVersion';
 import { configureEASUpdateIfInstalledFunction } from './functions/configureEASUpdateIfInstalled';
@@ -91,6 +92,7 @@ export function getEasFunctions(ctx: CustomBuildContext): BuildFunction[] {
 
     createInstallPodsBuildFunction(),
     createSendSlackMessageFunction(),
+    createCapturePostHogEventFunction(),
 
     calculateEASUpdateRuntimeVersionFunction(),
 
