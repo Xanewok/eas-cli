@@ -65,3 +65,28 @@ export function resolvePostHogTarget({
   );
   return { apiKey, host };
 }
+
+export const MISSING_POSTHOG_API_TARGET_MESSAGE =
+  'PostHog personal API key or project id is missing. Re-run "eas integrations:posthog:connect" with error tracking enabled, set the POSTHOG_CLI_API_KEY and POSTHOG_CLI_PROJECT_ID environment variables on EAS, or pass the "api_key" and "project_id" inputs to this step.';
+
+export function postHogAuthHeaders(apiKey: string): Record<string, string> {
+  return { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' };
+}
+
+export function resolvePostHogApiTarget({
+  apiKeyOverride,
+  projectIdOverride,
+  env,
+}: {
+  apiKeyOverride: string | undefined;
+  projectIdOverride: string | undefined;
+  env: Record<string, string | undefined>;
+}): { apiKey: string; projectId: string; host: string } | undefined {
+  const apiKey = apiKeyOverride ?? env.POSTHOG_CLI_API_KEY;
+  const projectId = projectIdOverride ?? env.POSTHOG_CLI_PROJECT_ID;
+  if (!apiKey || !projectId) {
+    return undefined;
+  }
+  const host = normalizePostHogHost(env.POSTHOG_CLI_HOST ?? POSTHOG_DEFAULT_HOST);
+  return { apiKey, projectId, host };
+}
