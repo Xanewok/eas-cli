@@ -51,6 +51,7 @@ import { createUploadArtifactBuildFunction } from './functions/uploadArtifact';
 import { createUploadToAscBuildFunction } from './functions/uploadToAsc';
 import { createSetUpNpmrcBuildFunction } from './functions/useNpmToken';
 import { createWaitForPostHogMetricFunction } from './functions/waitForPostHogMetric';
+import { createWaitForPostHogQueryFunction } from './functions/waitForPostHogQuery';
 import { createPostHogAnnotationFunction } from './functions/createPostHogAnnotation';
 import { createUploadPostHogSourcemapsFunction } from './functions/uploadPostHogSourcemaps';
 import { CustomBuildContext } from '../customBuildContext';
@@ -99,6 +100,7 @@ export function getEasFunctions(ctx: CustomBuildContext): BuildFunction[] {
     createCapturePostHogEventFunction(),
     createRolloutPostHogFlagFunction(),
     createWaitForPostHogMetricFunction(),
+    createWaitForPostHogQueryFunction(),
     createUploadPostHogSourcemapsFunction(),
     createPostHogAnnotationFunction(),
 
