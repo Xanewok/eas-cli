@@ -1,6 +1,7 @@
 import { Issue, IssueRule, IssueSeverity } from './issue';
 import { MetadataConfig } from './schema';
 import { appleRules } from '../apple/rules';
+import { googleRules } from '../google/rules';
 import { createValidator, getReadableErrors } from '../utils/ajv';
 
 const metadataSchema = require('../../../schema/metadata-0.json');
@@ -24,7 +25,7 @@ export function validateConfig(config: unknown): Issue[] {
   });
 
   try {
-    issues.push(...validateRules(appleRules, config as MetadataConfig));
+    issues.push(...validateRules([...appleRules, ...googleRules], config as MetadataConfig));
   } catch {
     // When the rules are failing, the json schema validation errors explain the issue
     // TODO(cedric): optionally add debugging logging for these types of errors

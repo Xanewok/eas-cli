@@ -8,6 +8,8 @@ import { validateConfig } from './validate';
 import { AppleConfigReader } from '../apple/config/reader';
 import { AppleConfigWriter } from '../apple/config/writer';
 import { MetadataValidationError } from '../errors';
+import { GoogleConfigReader } from '../google/config/reader';
+import { GoogleConfigWriter } from '../google/config/writer';
 
 /**
  * Resolve the dynamic config from the user.
@@ -84,6 +86,36 @@ export async function loadConfigAsync({
   return configData as MetadataConfig;
 }
 
+/**
+ * Write the store configuration to its static `.json` file, keeping sections this
+ * write doesn't include (e.g. `googlePlay`) so a single-store pull can't drop
+ * another store's config. Dynamic `.js` configs are not merged.
+ */
+export async function writeStaticConfigAsync({
+  projectDir,
+  profile,
+  config,
+}: {
+  projectDir: string;
+  profile: SubmitProfile;
+  config: MetadataConfig;
+}): Promise<string[]> {
+  const filePath = getStaticConfigFilePath({ projectDir, profile });
+  const existing: unknown = (await fs.pathExists(filePath))
+    ? await fs.readJSON(filePath, { throws: false })
+    : {};
+  if (!existing || typeof existing !== 'object' || Array.isArray(existing)) {
+    throw new MetadataValidationError(
+      `Could not update store config, "${filePath}" is not a JSON object`
+    );
+  }
+
+  const preservedSections = Object.keys(existing).filter(key => !(key in config));
+  await fs.writeJSON(filePath, { ...existing, ...config }, { spaces: 2 });
+
+  return preservedSections;
+}
+
 /** Create a versioned deserializer to fetch App Store data from the store configuration. */
 export function createAppleReader(config: MetadataConfig): AppleConfigReader {
   assert(config.configVersion === 0, 'Unsupported store configuration version');
@@ -94,4 +126,16 @@ export function createAppleReader(config: MetadataConfig): AppleConfigReader {
 /** Create the serializer to write the App Store to the store configuration. */
 export function createAppleWriter(): AppleConfigWriter {
   return new AppleConfigWriter();
+}
+
+/** Create a versioned deserializer to fetch Google Play data from the store configuration. */
+export function createGoogleReader(config: MetadataConfig): GoogleConfigReader {
+  assert(config.configVersion === 0, 'Unsupported store configuration version');
+  assert(config.googlePlay !== undefined, 'No googlePlay configuration found');
+  return new GoogleConfigReader(config.googlePlay);
+}
+
+/** Create the serializer to write Google Play to the store configuration. */
+export function createGoogleWriter(): GoogleConfigWriter {
+  return new GoogleConfigWriter();
 }

@@ -8,28 +8,394 @@
     },
     "apple": {
       "$ref": "#/definitions/AppleConfig"
+    },
+    "googlePlay": {
+      "$ref": "#/definitions/GooglePlayConfig"
     }
   },
   "additionalProperties": false,
-  "required": [
-    "configVersion",
-    "apple"
+  "required": ["configVersion"],
+  "anyOf": [
+    {
+      "required": ["apple"]
+    },
+    {
+      "required": ["googlePlay"]
+    }
   ],
   "definitions": {
+    "GooglePlayConfig": {
+      "type": "object",
+      "description": "Configuration that is specific to the Google Play Store. `eas metadata:push` upserts each configured locale as a full-state listing (fields left out of a locale are cleared on Google Play); `eas metadata:pull --platform android` regenerates this section.",
+      "additionalProperties": false,
+      "properties": {
+        "info": {
+          "type": "object",
+          "description": "Localized store listing data, keyed by Google Play locale code (e.g. `en-US`, `es-419`, `iw-IL`)",
+          "additionalProperties": false,
+          "properties": {
+            "af": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Afrikaans"
+            },
+            "sq": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Albanian"
+            },
+            "am": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Amharic"
+            },
+            "ar": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Arabic"
+            },
+            "hy-AM": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Armenian"
+            },
+            "az-AZ": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Azerbaijani"
+            },
+            "bn-BD": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Bangla"
+            },
+            "eu-ES": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Basque"
+            },
+            "be": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Belarusian"
+            },
+            "bg": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Bulgarian"
+            },
+            "my-MM": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Burmese"
+            },
+            "ca": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Catalan"
+            },
+            "zh-HK": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Chinese (Hong Kong)"
+            },
+            "zh-CN": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Chinese (Simplified)"
+            },
+            "zh-TW": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Chinese (Traditional)"
+            },
+            "hr": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Croatian"
+            },
+            "cs-CZ": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Czech"
+            },
+            "da-DK": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Danish"
+            },
+            "nl-NL": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Dutch"
+            },
+            "en-AU": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "English (Australia)"
+            },
+            "en-CA": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "English (Canada)"
+            },
+            "en-IN": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "English (India)"
+            },
+            "en-SG": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "English (Singapore)"
+            },
+            "en-ZA": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "English (South Africa)"
+            },
+            "en-GB": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "English (United Kingdom)"
+            },
+            "en-US": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "English (United States)"
+            },
+            "et": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Estonian"
+            },
+            "fil": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Filipino"
+            },
+            "fi-FI": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Finnish"
+            },
+            "fr-CA": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "French (Canada)"
+            },
+            "fr-FR": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "French (France)"
+            },
+            "gl-ES": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Galician"
+            },
+            "ka-GE": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Georgian"
+            },
+            "de-DE": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "German"
+            },
+            "el-GR": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Greek"
+            },
+            "gu": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Gujarati"
+            },
+            "iw-IL": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Hebrew"
+            },
+            "hi-IN": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Hindi"
+            },
+            "hu-HU": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Hungarian"
+            },
+            "is-IS": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Icelandic"
+            },
+            "id": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Indonesian"
+            },
+            "it-IT": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Italian"
+            },
+            "ja-JP": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Japanese"
+            },
+            "kn-IN": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Kannada"
+            },
+            "kk": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Kazakh"
+            },
+            "km-KH": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Khmer"
+            },
+            "ko-KR": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Korean"
+            },
+            "ky-KG": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Kyrgyz"
+            },
+            "lo-LA": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Lao"
+            },
+            "lv": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Latvian"
+            },
+            "lt": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Lithuanian"
+            },
+            "mk-MK": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Macedonian"
+            },
+            "ms": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Malay"
+            },
+            "ms-MY": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Malay (Malaysia)"
+            },
+            "ml-IN": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Malayalam"
+            },
+            "mr-IN": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Marathi"
+            },
+            "mn-MN": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Mongolian"
+            },
+            "ne-NP": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Nepali"
+            },
+            "no-NO": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Norwegian"
+            },
+            "fa": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Persian"
+            },
+            "fa-AF": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Persian (Afghanistan)"
+            },
+            "fa-IR": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Persian (Iran)"
+            },
+            "fa-AE": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Persian (United Arab Emirates)"
+            },
+            "pl-PL": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Polish"
+            },
+            "pt-BR": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Portuguese (Brazil)"
+            },
+            "pt-PT": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Portuguese (Portugal)"
+            },
+            "pa": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Punjabi"
+            },
+            "ro": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Romanian"
+            },
+            "rm": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Romansh"
+            },
+            "ru-RU": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Russian"
+            },
+            "sr": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Serbian"
+            },
+            "si-LK": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Sinhala"
+            },
+            "sk": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Slovak"
+            },
+            "sl": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Slovenian"
+            },
+            "es-419": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Spanish (Latin America)"
+            },
+            "es-ES": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Spanish (Spain)"
+            },
+            "es-US": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Spanish (United States)"
+            },
+            "sw": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Swahili"
+            },
+            "sv-SE": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Swedish"
+            },
+            "ta-IN": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Tamil"
+            },
+            "te-IN": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Telugu"
+            },
+            "th": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Thai"
+            },
+            "tr-TR": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Turkish"
+            },
+            "uk": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Ukrainian"
+            },
+            "ur": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Urdu"
+            },
+            "vi": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Vietnamese"
+            },
+            "zu": {
+              "$ref": "#/definitions/googlePlay/GooglePlayInfo",
+              "description": "Zulu"
+            }
+          }
+        },
+        "contact": {
+          "$ref": "#/definitions/googlePlay/GooglePlayContact",
+          "description": "App-wide contact details shown on the store listing"
+        }
+      }
+    },
     "apple": {
       "AppleKidsAge": {
-        "enum": [
-          "FIVE_AND_UNDER",
-          "SIX_TO_EIGHT",
-          "NINE_TO_ELEVEN"
-        ]
+        "enum": ["FIVE_AND_UNDER", "SIX_TO_EIGHT", "NINE_TO_ELEVEN"]
       },
       "AppleRating": {
-        "enum": [
-          "NONE",
-          "INFREQUENT_OR_MILD",
-          "FREQUENT_OR_INTENSE"
-        ]
+        "enum": ["NONE", "INFREQUENT_OR_MILD", "FREQUENT_OR_INTENSE"]
       },
       "AppleCategory": {
         "type": "array",
@@ -42,21 +408,12 @@
           {
             "label": "Basic categories",
             "description": "Add two simple categories",
-            "body": [
-              "$1",
-              "$2"
-            ]
+            "body": ["$1", "$2"]
           },
           {
             "label": "Category with subcategories",
             "description": "Add a category containing subcategories",
-            "body": [
-              [
-                "${1|GAMES,STICKERS|}",
-                "$3",
-                "$4"
-              ]
-            ]
+            "body": [["${1|GAMES,STICKERS|}", "$3", "$4"]]
           }
         ],
         "items": {
@@ -135,10 +492,7 @@
             ]
           },
           "parent": {
-            "enum": [
-              "GAMES",
-              "STICKERS"
-            ]
+            "enum": ["GAMES", "STICKERS"]
           },
           "games": {
             "enum": [
@@ -184,10 +538,7 @@
       "AppleInfo": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "title",
-          "privacyPolicyUrl"
-        ],
+        "required": ["title", "privacyPolicyUrl"],
         "defaultSnippets": [
           {
             "label": "Basic",
@@ -204,9 +555,7 @@
               "title": "${1:App title}",
               "subtitle": "${2:Subtitle for your app}",
               "description": "${3:A longer description of what your app does}",
-              "keywords": [
-                "${4:keyword}"
-              ],
+              "keywords": ["${4:keyword}"],
               "releaseNotes": "${5:Bug fixes and improved stability}",
               "promoText": "${6:Short tagline for your app}",
               "marketingUrl": "https://${7:www.}",
@@ -527,12 +876,7 @@
       "AppleReview": {
         "type": "object",
         "description": "Info provided to the App Store review team to help them understand how to use your app.",
-        "required": [
-          "firstName",
-          "lastName",
-          "email",
-          "phone"
-        ],
+        "required": ["firstName", "lastName", "email", "phone"],
         "defaultSnippets": [
           {
             "label": "Basic",
@@ -602,18 +946,10 @@
         }
       },
       "AppleAgeRatingOverride": {
-        "enum": [
-          "NONE",
-          "SEVENTEEN_PLUS",
-          "UNRATED"
-        ]
+        "enum": ["NONE", "SEVENTEEN_PLUS", "UNRATED"]
       },
       "AppleKoreaAgeRatingOverride": {
-        "enum": [
-          "NONE",
-          "FIFTEEN_PLUS",
-          "NINETEEN_PLUS"
-        ]
+        "enum": ["NONE", "FIFTEEN_PLUS", "NINETEEN_PLUS"]
       }
     },
     "AppleConfig": {
@@ -821,6 +1157,71 @@
         "review": {
           "$ref": "#/definitions/apple/AppleReview",
           "description": "Info for the App Store reviewer"
+        }
+      }
+    },
+    "googlePlay": {
+      "GooglePlayInfo": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title"],
+        "defaultSnippets": [
+          {
+            "label": "Basic",
+            "description": "Create the minimum required listing properties",
+            "body": {
+              "title": "${1:App title}"
+            }
+          },
+          {
+            "label": "Full",
+            "description": "Create all available listing properties",
+            "body": {
+              "title": "${1:App title}",
+              "shortDescription": "${2:A short tagline for your app}",
+              "fullDescription": "${3:A longer description of what your app does}",
+              "video": "https://www.youtube.com/watch?v=${4:id}"
+            }
+          }
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "The listing title. Google Play limits this to 30 characters (enforced as a warning, not a hard schema limit)."
+          },
+          "shortDescription": {
+            "type": "string",
+            "description": "The short description. Google Play limits this to 80 characters (enforced as a warning)."
+          },
+          "fullDescription": {
+            "type": "string",
+            "description": "The full description. Google Play limits this to 4000 characters (enforced as a warning)."
+          },
+          "video": {
+            "type": "string",
+            "format": "uri",
+            "description": "A YouTube URL for the promotional video shown on the store listing"
+          }
+        }
+      },
+      "GooglePlayContact": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "The developer contact email shown on the store listing"
+          },
+          "phone": {
+            "type": "string",
+            "description": "The developer contact phone number shown on the store listing"
+          },
+          "website": {
+            "type": "string",
+            "format": "uri",
+            "description": "The developer contact website shown on the store listing"
+          }
         }
       }
     }
