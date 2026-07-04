@@ -118,6 +118,26 @@ async function readProfileWithOverridesAsync<T extends ProfileType>({
   }
 }
 
+/**
+ * Resolve the Android submit profile used by the metadata commands. `getProfilesAsync` falls back
+ * to a default (empty) profile when eas.json defines no Android submit section, so an iOS-only flow
+ * still gets a profile whose `serviceAccountKeyPath` stays undefined unless it is actually set.
+ */
+export async function getAndroidSubmitProfileAsync(
+  easJsonAccessor: EasJsonAccessor,
+  profileName: string | undefined,
+  projectDir: string
+): Promise<SubmitProfile<Platform.ANDROID>> {
+  const [{ profile }] = await getProfilesAsync({
+    type: 'submit',
+    easJsonAccessor,
+    platforms: [Platform.ANDROID],
+    profileName,
+    projectDir,
+  });
+  return profile as SubmitProfile<Platform.ANDROID>;
+}
+
 let hasPrintedDeprecationWarnings = false;
 
 /**

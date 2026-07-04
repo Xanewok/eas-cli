@@ -6,9 +6,10 @@ import { ensureProjectConfiguredAsync } from '../../build/configure';
 import EasCommand from '../../commandUtils/EasCommand';
 import { CredentialsContext } from '../../credentials/context';
 import Log, { learnMore } from '../../log';
+import { MetadataPlatform } from '../../metadata/download';
 import { handleMetadataError } from '../../metadata/errors';
 import { uploadMetadataAsync } from '../../metadata/upload';
-import { getProfilesAsync } from '../../utils/profiles';
+import { getAndroidSubmitProfileAsync, getProfilesAsync } from '../../utils/profiles';
 
 export default class MetadataPush extends EasCommand {
   static override description = 'sync the local store configuration to the app stores';
@@ -18,6 +19,12 @@ export default class MetadataPush extends EasCommand {
       char: 'e',
       description:
         'Name of the submit profile from eas.json. Defaults to "production" if defined in eas.json.',
+    }),
+    platform: Flags.enum<'ios' | 'android' | 'all'>({
+      char: 'p',
+      description: 'The store platforms to sync the store configuration to.',
+      options: ['ios', 'android', 'all'],
+      default: 'all',
     }),
   };
 
@@ -45,19 +52,27 @@ export default class MetadataPush extends EasCommand {
     // this command is interactive (all nonInteractive flags passed to utility functions are false)
     await ensureProjectConfiguredAsync({ projectDir, nonInteractive: false, vcsClient });
 
+    const platforms: MetadataPlatform[] =
+      flags.platform === 'all' ? ['ios', 'android'] : [flags.platform];
+
+    const easJsonAccessor = EasJsonAccessor.fromProjectPath(projectDir);
     const submitProfiles = await getProfilesAsync({
       type: 'submit',
-      easJsonAccessor: EasJsonAccessor.fromProjectPath(projectDir),
+      easJsonAccessor,
       platforms: [Platform.IOS],
       profileName: flags.profile,
       projectDir,
     });
 
     if (submitProfiles.length !== 1) {
-      throw new Error('Metadata only supports iOS and a single submit profile.');
+      throw new Error('Metadata only supports a single submit profile.');
     }
 
     const submitProfile = submitProfiles[0].profile;
+    const androidProfile = platforms.includes('android')
+      ? await getAndroidSubmitProfileAsync(easJsonAccessor, flags.profile, projectDir)
+      : undefined;
+
     const credentialsCtx = new CredentialsContext({
       projectInfo: { exp, projectId },
       projectDir,
@@ -69,18 +84,25 @@ export default class MetadataPush extends EasCommand {
     });
 
     try {
-      const { appleLink } = await uploadMetadataAsync({
+      const { appleLink, googlePlayLink } = await uploadMetadataAsync({
         analytics,
         exp,
         credentialsCtx,
         projectDir,
         profile: submitProfile,
+        androidProfile,
+        vcsClient,
+        platforms,
       });
 
       Log.addNewLineIfNone();
-      Log.log(`🎉 Store configuration is synced with the app stores.
-
-${learnMore(appleLink, { learnMoreMessage: 'See the changes in App Store Connect' })}`);
+      Log.log('🎉 Store configuration is synced with the app stores.');
+      if (appleLink) {
+        Log.log(learnMore(appleLink, { learnMoreMessage: 'See the changes in App Store Connect' }));
+      }
+      if (googlePlayLink) {
+        Log.log(learnMore(googlePlayLink, { learnMoreMessage: 'See the changes in Google Play' }));
+      }
     } catch (error: any) {
       handleMetadataError(error);
     }

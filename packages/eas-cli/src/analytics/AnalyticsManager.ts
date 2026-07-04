@@ -69,6 +69,8 @@ export enum BuildEvent {
 export enum MetadataEvent {
   APPLE_METADATA_DOWNLOAD = 'metadata cli download apple response',
   APPLE_METADATA_UPLOAD = 'metadata cli upload apple response',
+  GOOGLE_METADATA_DOWNLOAD = 'metadata cli download google response',
+  GOOGLE_METADATA_UPLOAD = 'metadata cli upload google response',
 }
 
 export type AnalyticsEventProperties = Record<string, string | number | boolean>;
